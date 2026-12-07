@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="香港社區小特工第一身視角 RPG 互動網頁遊戲，專為香港學生設計，透過第一身社區探索、NPC 對話與設施小任務認識六個常見香港社區設施。" />
+  <title>香港社區小特工 RPG｜第一身香港社區大冒險</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <div class="app-shell">
+    <main id="main-content" class="app-main" aria-live="off">
+
+      <!-- 畫面一：小特工出發營地（開始與設定） -->
+      <section id="screen-start" class="screen is-active" aria-labelledby="start-title">
+        <header class="hero-card">
+          <div id="start-hero-svg" class="hero-art" aria-hidden="true"></div>
+          <div class="hero-text">
+            <p class="eyebrow">第一身視角 RPG・香港社區大冒險</p>
+            <h1 id="start-title" class="game-title">香港社區小特工</h1>
+            <p class="hero-subtitle">戴上特工證，以第一身行入香港街頭！拎住任務物品搵啱社區設施，同街坊互動完成任務、儲星星升級！</p>
+          </div>
+        </header>
+
+        <div class="settings-grid" role="region" aria-label="冒險設定">
+          <div class="setting-card">
+            <h2 class="setting-heading">1. 冒險隊伍模式</h2>
+            <div class="toggle-group" role="group" aria-label="選擇分組模式">
+              <button type="button" class="btn btn-toggle is-selected" data-setting="mode" data-value="teams" aria-pressed="true">
+                紅藍兩組輪流（各 5 人）
+              </button>
+              <button type="button" class="btn btn-toggle" data-setting="mode" data-value="coop" aria-pressed="false">
+                全班合作（10 人同隊）
+              </button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h2 class="setting-heading">2. 街頭路線難度</h2>
+            <div class="toggle-group toggle-group--three" role="group" aria-label="選擇選項難度">
+              <button type="button" class="btn btn-toggle" data-setting="difficulty" data-value="2" aria-pressed="false">
+                一星：2 選 1
+              </button>
+              <button type="button" class="btn btn-toggle is-selected" data-setting="difficulty" data-value="3" aria-pressed="true">
+                二星：3 選 1
+              </button>
+              <button type="button" class="btn btn-toggle" data-setting="difficulty" data-value="4" aria-pressed="false">
+                三星：4 選 1
+              </button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h2 class="setting-heading">3. 本局任務數目</h2>
+            <div class="toggle-group" role="group" aria-label="選擇每局題數">
+              <button type="button" class="btn btn-toggle is-selected" data-setting="totalQuestions" data-value="10" aria-pressed="true">
+                10 個任務（全班每人 1 題）
+              </button>
+              <button type="button" class="btn btn-toggle" data-setting="totalQuestions" data-value="6" aria-pressed="false">
+                6 個任務（精華快玩）
+              </button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h2 class="setting-heading">4. 廣東話語音與音效</h2>
+            <div class="toggle-group" role="group" aria-label="語音與音效開關">
+              <button type="button" class="btn btn-toggle is-selected" data-setting="soundEnabled" data-value="true" aria-pressed="true">
+                開啟語音及提示音
+              </button>
+              <button type="button" class="btn btn-toggle" data-setting="soundEnabled" data-value="false" aria-pressed="false">
+                靜音模式
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-actions">
+          <button id="btn-start-game" type="button" class="btn btn-primary btn-xl">
+            ▶ 出發去香港社區冒險！
+          </button>
+          <p class="keyboard-note">支援觸控點擊及鍵盤操作：← / → 左右轉身睇街景、↑ 行入前方設施、數字鍵 1–4 直接出發、R 重聽對話。</p>
+        </div>
+      </section>
+
+      <!-- 畫面二：第一身街頭探索（左右轉向＋情境配對） -->
+      <section id="screen-question" class="screen" aria-labelledby="question-prompt" hidden>
+        <header class="hud-bar" aria-label="特工狀態列">
+          <div class="hud-group hud-status">
+            <span id="team-badge" class="pill pill-team pill-team--red">紅隊小特工出動</span>
+            <span id="question-progress" class="pill pill-progress">任務 1 / 10</span>
+            <span id="rank-badge" class="pill pill-rank">Lv.1 見習小特工</span>
+            <div id="score-board" class="score-board" aria-label="目前得分"></div>
+          </div>
+
+          <div class="hud-group hud-controls">
+            <div class="inline-difficulty" role="group" aria-label="即時切換難度">
+              <button type="button" class="btn btn-chip" data-live-difficulty="2" aria-pressed="false">2選1</button>
+              <button type="button" class="btn btn-chip is-selected" data-live-difficulty="3" aria-pressed="true">3選1</button>
+              <button type="button" class="btn btn-chip" data-live-difficulty="4" aria-pressed="false">4選1</button>
+            </div>
+            <button id="btn-repeat-speech" type="button" class="btn btn-utility" aria-label="重聽對話（快捷鍵 R）">
+              重聽對話 (R)
+            </button>
+            <button id="btn-toggle-sound-ingame" type="button" class="btn btn-utility" aria-pressed="true">
+              音效：開
+            </button>
+            <button id="btn-back-home" type="button" class="btn btn-utility btn-utility--subtle">
+              返回營地
+            </button>
+          </div>
+        </header>
+
+        <!-- 第一身 RPG 視窗（支援左右轉身探索街景） -->
+        <div class="pov-frame" aria-label="第一身社區街景視窗">
+          <div class="pov-topbar">
+            <span id="pov-location-tag" class="pov-location">面向正前方：港鐵站</span>
+            <div id="pov-compass-dots" class="compass-dots" aria-label="街道方向位置"></div>
+            <div class="exp-meter" aria-label="特工經驗值進度">
+              <span id="exp-label" class="exp-label">特工經驗 0 ★</span>
+              <span class="exp-track" aria-hidden="true">
+                <span id="exp-fill" class="exp-fill" style="width: 0%;"></span>
+              </span>
+            </div>
+          </div>
+
+          <div id="street-pov-stage" class="pov-stage">
+            <div id="street-scene-svg" class="pov-scene" aria-hidden="true"></div>
+            <div class="pov-hand-hud" aria-label="我手上拎住的任務物品">
+              <span class="pov-hand-label">我手上拎住</span>
+              <div id="question-item-svg" class="pov-held-item" aria-hidden="true"></div>
+              <span id="question-item-name" class="pov-item-name">八達通</span>
+            </div>
+          </div>
+
+          <!-- 第一身左右轉向與前進控制台 -->
+          <div class="pov-nav-bar" role="group" aria-label="第一身街道轉向與前進控制">
+            <button id="btn-turn-left" type="button" class="btn btn-turn" aria-label="向左轉望隔離設施（快捷鍵 ←）">
+              ◀ 向左轉 (←)
+            </button>
+            <button id="btn-enter-facing" type="button" class="btn btn-primary btn-enter-facing">
+              ▲ 行入去「港鐵站」
+            </button>
+            <button id="btn-turn-right" type="button" class="btn btn-turn" aria-label="向右轉望隔離設施（快捷鍵 →）">
+              向右轉 (→) ▶
+            </button>
+          </div>
+        </div>
+
+        <!-- RPG 第一身對話框 -->
+        <article class="rpg-dialogue" aria-label="特工任務對話">
+          <div class="rpg-dialogue-head">
+            <span id="question-speaker" class="rpg-speaker-tag">我嘅心聲</span>
+            <span class="rpg-dialogue-hint">按「◀ 向左轉 / 向右轉 ▶」四圍望，見到啱嘅設施就按「▲ 行入去」！（亦可直接點下方路線卡或按 1–4）</span>
+          </div>
+          <h2 id="question-prompt" class="rpg-dialogue-text" tabindex="-1">載入任務中……</h2>
+        </article>
+
+        <!-- 固定高度回饋橫幅（嚮導提示／出發確認） -->
+        <div id="question-feedback" class="feedback-banner feedback-banner--neutral" role="status" aria-live="polite">
+          <span class="feedback-symbol" aria-hidden="true">★</span>
+          <span class="feedback-text">我望住前面嘅香港街道，決定行去邊個社區設施好呢？</span>
+        </div>
+
+        <!-- 第一身 RPG 路線指令按鈕 -->
+        <div id="options-grid" class="options-grid" role="group" aria-label="可前往的社區設施路線"></div>
+      </section>
+
+      <!-- 畫面三：第一身進入設施（小互動任務） -->
+      <section id="screen-interaction" class="screen" aria-labelledby="interaction-title" hidden>
+        <header class="hud-bar" aria-label="設施任務狀態列">
+          <div class="hud-group hud-status">
+            <span id="interaction-team-badge" class="pill pill-team pill-team--red">紅隊小特工</span>
+            <span id="interaction-progress" class="pill pill-progress">任務 1 / 10</span>
+            <span id="interaction-rank-badge" class="pill pill-rank">Lv.1 見習特工</span>
+          </div>
+          <div class="hud-group hud-controls">
+            <button id="btn-interaction-repeat" type="button" class="btn btn-utility" aria-label="重聽任務指示（快捷鍵 R）">
+              重聽指示 (R)
+            </button>
+            <button id="btn-interaction-sound" type="button" class="btn btn-utility" aria-pressed="true">
+              音效：開
+            </button>
+            <button id="btn-interaction-home" type="button" class="btn btn-utility btn-utility--subtle">
+              返回營地
+            </button>
+          </div>
+        </header>
+
+        <div class="interaction-rpg-shell">
+          <div class="pov-frame pov-frame--interior">
+            <div class="pov-topbar">
+              <span id="interaction-location-tag" class="pov-location">已到達：港鐵站大堂</span>
+              <span class="pov-location pov-location--badge">第一身互動任務</span>
+            </div>
+            <div id="interaction-stage-svg" class="interaction-stage" aria-hidden="true"></div>
+          </div>
+
+          <article class="rpg-dialogue rpg-dialogue--npc">
+            <div class="rpg-dialogue-head">
+              <span id="interaction-npc-tag" class="rpg-speaker-tag rpg-speaker-tag--npc">港鐵站職員</span>
+              <h2 id="interaction-title" class="interaction-heading" tabindex="-1">到達港鐵站！</h2>
+            </div>
+            <p id="interaction-instruction" class="rpg-dialogue-text">請按一下大按鈕，親手完成小任務！</p>
+          </article>
+
+          <div id="interaction-feedback" class="feedback-banner feedback-banner--neutral" role="status" aria-live="polite">
+            <span class="feedback-symbol" aria-hidden="true">▶</span>
+            <span class="feedback-text">我企喺前面準備好喇！按下面嘅行動大按鈕完成任務！</span>
+          </div>
+
+          <div class="interaction-actions">
+            <button id="btn-do-action" type="button" class="btn btn-primary btn-xl">
+              完成小任務
+            </button>
+            <button id="btn-next-question" type="button" class="btn btn-success btn-xl" hidden>
+              ▶ 繼續出發（下一個任務）
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 畫面四：RPG 冒險總結與社區通行證 -->
+      <section id="screen-summary" class="screen" aria-labelledby="summary-title" hidden>
+        <div id="summary-banner" class="summary-banner">
+          <p id="summary-eyebrow" class="eyebrow">冒險大成功</p>
+          <h2 id="summary-title" class="summary-title" tabindex="-1">全部社區任務完成！</h2>
+          <p id="summary-subtitle" class="summary-subtitle">大家都好叻，以第一身順利完成香港社區大冒險！</p>
+          <div id="summary-rank-pill" class="summary-rank-pill">最終稱號：Lv.4 香港社區大師</div>
+        </div>
+
+        <section class="summary-panel" aria-labelledby="summary-score-heading">
+          <h3 id="summary-score-heading" class="panel-heading">本局冒險經驗與星數</h3>
+          <div id="summary-scores" class="summary-scores"></div>
+        </section>
+
+        <section class="summary-panel" aria-labelledby="summary-badge-heading">
+          <h3 id="summary-badge-heading" class="panel-heading">香港社區通行證印章圖鑑</h3>
+          <div id="summary-badges" class="badges-grid"></div>
+        </section>
+
+        <section id="summary-wrong-section" class="summary-panel" aria-labelledby="summary-wrong-heading">
+          <h3 id="summary-wrong-heading" class="panel-heading">冒險筆記：錯題回顧（齊齊再溫習）</h3>
+          <div id="summary-wrong-list" class="wrong-review-list"></div>
+        </section>
+
+        <div class="summary-actions">
+          <button id="btn-play-again" type="button" class="btn btn-primary btn-xl">
+            ▶ 再出發一次（開新一局）
+          </button>
+          <button id="btn-summary-home" type="button" class="btn btn-secondary btn-lg">
+            返回出發營地
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

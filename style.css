@@ -1,0 +1,1341 @@
+/* ==========================================================================
+   香港社區小特工 RPG｜第一身視角、高對比大字、清楚焦點與方塊 RPG 樣式
+   ========================================================================== */
+
+:root {
+  --bg-page: #f7f4ec;
+  --bg-surface: #ffffff;
+  --bg-soft: #eef2f6;
+  --ink: #0f172a;
+  --ink-muted: #334155;
+  --border-dark: #1e293b;
+
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-ink: #ffffff;
+
+  --gold-bg: #fef3c7;
+  --gold-border: #b45309;
+  --gold-ink: #78350f;
+  --gold-fill: #f59e0b;
+
+  --success-bg: #dcfce7;
+  --success-border: #15803d;
+  --success-ink: #14532d;
+
+  --wrong-bg: #ffedd5;
+  --wrong-border: #9a3412;
+  --wrong-ink: #7c2d12;
+
+  --team-red-bg: #fee2e2;
+  --team-red-ink: #991b1b;
+  --team-red-border: #b91c1c;
+
+  --team-blue-bg: #dbeafe;
+  --team-blue-ink: #1e3a8a;
+  --team-blue-border: #1d4ed8;
+
+  --team-coop-bg: #ccfbf1;
+  --team-coop-ink: #115e59;
+  --team-coop-border: #0f766e;
+
+  --focus-ring: #f59e0b;
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --shadow-block: 4px 4px 0 #1e293b;
+  --shadow-deep: 6px 6px 0 #1e293b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 14px 20px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* 高對比鍵盤焦點：清楚易見 */
+:focus-visible {
+  outline: 5px solid var(--focus-ring);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 9px rgba(15, 23, 42, 0.22);
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 18px 36px;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+/* 按鈕基礎與狀態 */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 12px 22px;
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-btn);
+  background: var(--bg-surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(1.05rem, 1.9vw, 1.3rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: var(--shadow-block);
+  transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--border-dark);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--border-dark);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-success {
+  background: var(--success-border);
+  color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background: #166534;
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--ink);
+}
+
+.btn-xl {
+  min-height: 74px;
+  padding: 16px 34px;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+}
+
+.btn-lg {
+  min-height: 66px;
+  padding: 14px 26px;
+  font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+}
+
+.btn-toggle {
+  flex: 1 1 0;
+  min-height: 62px;
+  background: var(--bg-soft);
+  color: var(--ink);
+}
+
+.btn-toggle.is-selected {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.btn-toggle.is-selected::before {
+  content: "✔";
+  font-weight: 900;
+}
+
+.btn-utility {
+  min-height: 48px;
+  padding: 8px 14px;
+  font-size: 1rem;
+  box-shadow: 3px 3px 0 var(--border-dark);
+}
+
+.btn-utility--subtle {
+  background: var(--bg-soft);
+}
+
+.btn-chip {
+  min-height: 48px;
+  padding: 8px 13px;
+  font-size: 1rem;
+  box-shadow: 2px 2px 0 var(--border-dark);
+  background: var(--bg-soft);
+}
+
+.btn-chip.is-selected {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* 開始畫面（出發營地） */
+.hero-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--bg-surface);
+  border: 4px solid var(--border-dark);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-deep);
+}
+
+.hero-art {
+  flex: 0 0 220px;
+  width: 220px;
+  border-radius: 14px;
+  border: 3px solid var(--border-dark);
+  overflow: hidden;
+  background: #e0f2fe;
+}
+
+.hero-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+
+.game-title {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: clamp(1.08rem, 1.9vw, 1.32rem);
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.setting-card {
+  background: var(--bg-surface);
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  box-shadow: var(--shadow-block);
+}
+
+.setting-heading {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.toggle-group {
+  display: flex;
+  gap: 10px;
+}
+
+.toggle-group--three {
+  flex-wrap: wrap;
+}
+
+.start-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.start-actions .btn-xl {
+  width: min(100%, 460px);
+}
+
+.keyboard-note {
+  margin: 0;
+  text-align: center;
+  font-size: 1.02rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* 頂部 RPG 特工狀態列 */
+.hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-block);
+}
+
+.hud-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-difficulty {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 3px solid var(--border-dark);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.pill-team--red {
+  background: var(--team-red-bg);
+  color: var(--team-red-ink);
+  border-color: var(--team-red-border);
+}
+
+.pill-team--blue {
+  background: var(--team-blue-bg);
+  color: var(--team-blue-ink);
+  border-color: var(--team-blue-border);
+}
+
+.pill-team--all {
+  background: var(--team-coop-bg);
+  color: var(--team-coop-ink);
+  border-color: var(--team-coop-border);
+}
+
+.pill-progress {
+  background: var(--bg-soft);
+}
+
+.pill-rank {
+  background: var(--gold-bg);
+  color: var(--gold-ink);
+  border-color: var(--gold-border);
+}
+
+.score-board {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 12px;
+  border: 3px solid var(--border-dark);
+  font-size: 1.05rem;
+  font-weight: 800;
+  background: #fef9c3;
+  color: #713f12;
+}
+
+/* ==========================================================================
+   第一身 RPG 視窗（街頭透視＋右手任務物品＋室內近鏡）
+   ========================================================================== */
+.pov-frame {
+  background: #0f172a;
+  border: 4px solid var(--border-dark);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-deep);
+  overflow: hidden;
+}
+
+.pov-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-bottom: 3px solid #334155;
+}
+
+.pov-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.pov-location--badge {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 2px solid #f59e0b;
+  color: #fde68a;
+  font-size: 0.95rem;
+}
+
+.compass-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compass-dot {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 2px solid #94a3b8;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.compass-dot:hover {
+  border-color: #fde68a;
+  color: #ffffff;
+}
+
+.compass-dot.is-active {
+  background: #f59e0b;
+  border-color: #fef3c7;
+  color: #0f172a;
+  transform: scale(1.06);
+}
+
+.compass-dot.is-tried {
+  border-style: dashed;
+  border-color: #fb923c;
+  color: #fdba74;
+  opacity: 0.78;
+}
+
+.exp-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exp-label {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.exp-track {
+  display: inline-block;
+  width: 140px;
+  height: 14px;
+  background: #334155;
+  border: 2px solid #f8fafc;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.exp-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #facc15);
+  transition: width 0.35s ease;
+}
+
+.pov-stage {
+  position: relative;
+  width: 100%;
+  background: #bae6fd;
+  overflow: hidden;
+}
+
+.pov-scene {
+  width: 100%;
+  display: block;
+}
+
+.pov-scene svg {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  display: block;
+}
+
+/* 第一身左右轉向與前進控制台 */
+.pov-nav-bar {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(240px, 1.55fr) minmax(150px, 1fr);
+  gap: 12px;
+  padding: 12px 14px;
+  background: #0f172a;
+  border-top: 3px solid #334155;
+}
+
+.btn-turn {
+  min-height: 62px;
+  background: #fef3c7;
+  color: #78350f;
+  border-color: #0f172a;
+  box-shadow: 0 4px 0 #b45309;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+}
+
+.btn-turn:hover:not(:disabled) {
+  background: #fde68a;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #b45309;
+}
+
+.btn-turn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b45309;
+}
+
+.btn-enter-facing {
+  min-height: 62px;
+  border-color: #0f172a;
+  box-shadow: 0 4px 0 #1e3a8a;
+  font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+}
+
+.btn-enter-facing:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #1e3a8a;
+}
+
+.btn-enter-facing:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1e3a8a;
+}
+
+.btn-enter-facing.is-tried {
+  background: var(--wrong-bg);
+  color: var(--wrong-ink);
+  border-color: var(--wrong-border);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* 第一身右手拎住任務物品浮層 */
+.pov-hand-hud {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 9px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 4px solid var(--border-dark);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.9);
+  animation: hand-bob 2.6s ease-in-out infinite;
+}
+
+.pov-hand-label {
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: 0.03em;
+}
+
+.pov-held-item {
+  width: 104px;
+}
+
+.pov-held-item svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pov-item-name {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+/* 第一身走路前進、左右轉身與撞錯輕震動畫 */
+.pov-stage.is-walking .pov-scene {
+  animation: pov-walk 0.72s ease-in-out;
+}
+
+.pov-stage.is-walking .pov-hand-hud {
+  animation: hand-stride 0.36s ease-in-out 2;
+}
+
+.pov-stage.is-turning-left .pov-scene {
+  animation: pov-turn-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pov-stage.is-turning-right .pov-scene {
+  animation: pov-turn-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pov-stage.is-bumping .pov-scene {
+  animation: pov-bump 0.32s ease-in-out;
+}
+
+@keyframes hand-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes hand-stride {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-3deg); }
+}
+
+@keyframes pov-walk {
+  0% { transform: scale(1) translateY(0); }
+  30% { transform: scale(1.06) translateY(-6px); }
+  60% { transform: scale(1.11) translateY(3px); }
+  100% { transform: scale(1.18) translateY(-4px); }
+}
+
+@keyframes pov-turn-left {
+  0% { transform: translateX(-46px) scale(1.03); opacity: 0.68; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes pov-turn-right {
+  0% { transform: translateX(46px) scale(1.03); opacity: 0.68; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes pov-bump {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ==========================================================================
+   RPG 第一身對話框
+   ========================================================================== */
+.rpg-dialogue {
+  background: var(--bg-surface);
+  border: 4px solid var(--border-dark);
+  border-radius: var(--radius-card);
+  padding: 16px 22px 18px;
+  box-shadow: var(--shadow-block);
+}
+
+.rpg-dialogue--npc {
+  width: 100%;
+  text-align: left;
+}
+
+.rpg-dialogue-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.rpg-speaker-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  border: 3px solid var(--border-dark);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.rpg-speaker-tag--npc {
+  background: #0f766e;
+}
+
+.rpg-dialogue-hint {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.rpg-dialogue-text {
+  margin: 0;
+  font-size: clamp(1.38rem, 2.7vw, 2rem);
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* 固定高度回饋橫幅，避免畫面跳動 */
+.feedback-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 70px;
+  padding: 12px 18px;
+  border-radius: var(--radius-btn);
+  border: 4px solid var(--border-dark);
+  font-size: clamp(1.1rem, 2vw, 1.38rem);
+  font-weight: 800;
+}
+
+.feedback-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 3px solid currentColor;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.feedback-banner--neutral {
+  background: #eff6ff;
+  border-color: #1d4ed8;
+  color: #1e3a8a;
+}
+
+.feedback-banner--correct {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-ink);
+}
+
+.feedback-banner--wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong-border);
+  border-style: dashed;
+  color: var(--wrong-ink);
+}
+
+/* 第一身 RPG 路線指令按鈕網格 */
+.options-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.options-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.options-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.options-grid--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.option-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 214px;
+  width: 100%;
+  padding: 16px 14px;
+  background: var(--bg-surface);
+  border: 4px solid var(--border-dark);
+  border-radius: var(--radius-card);
+  box-shadow: 5px 5px 0 var(--border-dark);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  background: #f8fafc;
+}
+
+.option-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--border-dark);
+}
+
+.option-key {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.option-art {
+  width: min(100%, 168px);
+  margin-top: 6px;
+}
+
+.option-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.option-text-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.option-name {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.option-state-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 800;
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+  border: 2px solid #cbd5e1;
+}
+
+.option-btn.is-facing:not(.is-wrong):not(.is-correct) {
+  background: #fefce8;
+  border-color: #d97706;
+  border-width: 5px;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 5px 5px 0 var(--border-dark);
+}
+
+.option-btn.is-facing:not(.is-wrong):not(.is-correct) .option-state-tag {
+  background: #f59e0b;
+  border-color: #b45309;
+  color: #0f172a;
+}
+
+.option-btn.is-wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong-border);
+  border-style: dashed;
+  color: var(--wrong-ink);
+  opacity: 0.72;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.option-btn.is-wrong .option-state-tag {
+  background: #ffffff;
+  border-color: var(--wrong-border);
+  color: var(--wrong-ink);
+}
+
+.option-btn.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  border-width: 5px;
+  color: var(--success-ink);
+  box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.25);
+}
+
+.option-btn.is-correct .option-state-tag {
+  background: var(--success-border);
+  border-color: var(--success-border);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   設施第一身小互動畫面
+   ========================================================================== */
+.interaction-rpg-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pov-frame--interior {
+  width: 100%;
+}
+
+.interaction-stage {
+  width: 100%;
+  background: #f8fafc;
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px;
+}
+
+.interaction-stage svg {
+  width: min(100%, 640px);
+  height: auto;
+  max-height: 300px;
+  display: block;
+  border-radius: 12px;
+  border: 3px solid var(--border-dark);
+}
+
+.interaction-stage.is-celebrating {
+  background: var(--success-bg);
+  animation: block-pop 0.35s ease;
+}
+
+.interaction-heading {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  color: var(--ink-muted);
+}
+
+.interaction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.interaction-actions .btn-xl {
+  width: min(100%, 420px);
+}
+
+@keyframes block-pop {
+  0% { transform: scale(0.97); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   結算與社區通行證圖鑑
+   ========================================================================== */
+.summary-banner {
+  padding: 26px 24px;
+  text-align: center;
+  background: #eff6ff;
+  border: 4px solid #1d4ed8;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-deep);
+}
+
+.summary-banner--perfect {
+  background: #fef9c3;
+  border-color: #ca8a04;
+}
+
+.summary-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+}
+
+.summary-subtitle {
+  margin: 0 0 14px;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.summary-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--gold-bg);
+  color: var(--gold-ink);
+  border: 3px solid var(--gold-border);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.summary-panel {
+  background: var(--bg-surface);
+  border: 3px solid var(--border-dark);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-block);
+}
+
+.panel-heading {
+  margin: 0 0 14px;
+  font-size: 1.35rem;
+}
+
+.summary-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.summary-score-card {
+  padding: 16px;
+  border-radius: 14px;
+  border: 3px solid var(--border-dark);
+  text-align: center;
+}
+
+.summary-score-card--red {
+  background: var(--team-red-bg);
+  border-color: var(--team-red-border);
+  color: var(--team-red-ink);
+}
+
+.summary-score-card--blue {
+  background: var(--team-blue-bg);
+  border-color: var(--team-blue-border);
+  color: var(--team-blue-ink);
+}
+
+.summary-score-card--all {
+  background: var(--team-coop-bg);
+  border-color: var(--team-coop-border);
+  color: var(--team-coop-ink);
+}
+
+.summary-score-label {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.summary-score-value {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 3px solid var(--border-dark);
+  background: #f8fafc;
+  text-align: center;
+}
+
+.badge-card.is-unlocked {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.badge-card.is-locked {
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+.badge-art {
+  width: 112px;
+}
+
+.badge-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.badge-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.badge-status {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.wrong-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wrong-empty {
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--success-bg);
+  border: 3px solid var(--success-border);
+  color: var(--success-ink);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.wrong-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 3px solid #b45309;
+}
+
+.wrong-item-art {
+  flex: 0 0 88px;
+  width: 88px;
+}
+
+.wrong-item-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wrong-item-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wrong-item-prompt {
+  margin: 0 0 6px;
+  font-size: 1.18rem;
+  font-weight: 800;
+}
+
+.wrong-item-meta {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   響應式排版（平板與窄屏手機觸控）
+   ========================================================================== */
+@media (max-width: 820px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .options-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .badges-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pov-held-item {
+    width: 90px;
+  }
+
+  .pov-nav-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .btn-enter-facing {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 12px 12px 28px;
+  }
+
+  .hero-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 14px;
+    gap: 14px;
+  }
+
+  .hero-art {
+    flex: 0 0 auto;
+    width: 180px;
+  }
+
+  .toggle-group {
+    flex-direction: column;
+  }
+
+  .hud-bar {
+    padding: 12px;
+  }
+
+  .hud-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .pov-nav-bar {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .btn-turn,
+  .btn-enter-facing {
+    min-height: 56px;
+    padding: 10px 12px;
+  }
+
+  .pov-hand-hud {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    box-shadow: none;
+    animation: none;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+
+  .pov-held-item {
+    width: 72px;
+  }
+
+  .options-grid--2,
+  .options-grid--3,
+  .options-grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .option-btn {
+    min-height: 142px;
+    padding: 14px 14px 14px 56px;
+    flex-direction: row;
+    text-align: left;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .option-art {
+    flex: 0 0 90px;
+    width: 90px;
+    margin-top: 0;
+  }
+
+  .option-text-wrap {
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .wrong-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .summary-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
